@@ -64,7 +64,7 @@ const RECONTACT_FORM_URL = "https://formspree.io/f/mzdonwgg";
 // 1. Créez un compte gratuit sur https://www.goatcounter.com (aucune carte bancaire nécessaire)
 // 2. Notez le code de site choisi à l'inscription (ex. « nova-literie » pour nova-literie.goatcounter.com)
 // 3. Remplacez la valeur ci-dessous par ce code. Tant que la valeur contient « REMPLACER », rien n'est envoyé.
-const GOATCOUNTER_SITE = "REMPLACER_PAR_VOTRE_CODE_GOATCOUNTER";
+const GOATCOUNTER_SITE = "novapro37";
 
 // --- Mode debug --------------------------------------------------------------
 // VERSION PUBLIQUE : DEBUG_MODE = false ET ALLOW_DEBUG_QUERY_PARAM = false.
@@ -2569,20 +2569,27 @@ function track(name, props) {
    uniquement à mesurer un taux de conversion global. Tant que GOATCOUNTER_SITE n'est pas configuré
    (CONFIGURATION), cette fonction ne fait rien et aucune requête réseau n'est envoyée.           */
 function isGoatConfigured() { return !!GOATCOUNTER_SITE && !isPlaceholderUrl(GOATCOUNTER_SITE); }
-var goatScriptLoaded = false;
+var goatScriptLoaded = false, goatQueue = [];
+// File d'attente : les événements sont envoyés dès que le script est chargé, même sur connexion lente.
+function goatFlush() {
+  if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return false;
+  while (goatQueue.length) window.goatcounter.count({ path: goatQueue.shift(), event: true });
+  return true;
+}
 function loadGoatCounterScript() {
   if (goatScriptLoaded || !isGoatConfigured()) return;
   goatScriptLoaded = true;
   var s = document.createElement("script");
   s.async = true; s.src = "https://gc.zgo.at/count.js";
   s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_SITE + ".goatcounter.com/count");
+  s.onload = goatFlush;
   document.head.appendChild(s);
 }
 window.novaAnalyticsHook = function (name) {
   if (!isGoatConfigured() || isLocalContext()) return;
+  if (goatQueue.length < 100) goatQueue.push(name);
+  if (goatFlush()) return;
   loadGoatCounterScript();
-  var send = function () { if (window.goatcounter && typeof window.goatcounter.count === "function") window.goatcounter.count({ path: name, event: true }); };
-  if (window.goatcounter) send(); else setTimeout(send, 500);
 };
 
 

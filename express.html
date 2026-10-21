@@ -72,7 +72,7 @@ const ZONE_DEPARTMENTS = ["37", "49", "86"];
 
 // Statistiques anonymes (GoatCounter), comme dans le diagnostic complet : rien n'est envoyé
 // tant que la valeur contient « REMPLACER ». Seuls des noms d'étapes sont comptés, jamais de réponse.
-const GOATCOUNTER_SITE = "REMPLACER_PAR_VOTRE_CODE_GOATCOUNTER";
+const GOATCOUNTER_SITE = "novapro37";
 
 // Paramètres de campagne repris dans la demande de rendez-vous (pour savoir d'où vient le contact).
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
@@ -885,20 +885,28 @@ function isLocalContext() {
   return p === "file:" || h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "";
 }
 function isGoatConfigured() { return !!GOATCOUNTER_SITE && !/REMPLACER/i.test(GOATCOUNTER_SITE); }
-var goatLoaded = false;
+var goatLoaded = false, goatQueue = [];
+// Les étapes sont mises en file d'attente et envoyées dès que le script est chargé :
+// sur une connexion lente (navigateur Facebook, 3G), aucune étape n'est perdue.
+function goatFlush() {
+  if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return false;
+  while (goatQueue.length) window.goatcounter.count({ path: goatQueue.shift(), event: true });
+  return true;
+}
 function track(name) {
   adEvent(name);
   if (!isGoatConfigured() || isLocalContext()) return;
+  if (goatQueue.length < 50) goatQueue.push(name);
+  if (goatFlush()) return;
   if (!goatLoaded) {
     goatLoaded = true;
     var s = document.createElement("script");
     s.async = true; s.src = "https://gc.zgo.at/count.js";
     s.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_SITE + ".goatcounter.com/count");
     s.setAttribute("data-goatcounter-settings", '{"no_onload": true}');
+    s.onload = goatFlush;
     document.head.appendChild(s);
   }
-  var send = function () { if (window.goatcounter && typeof window.goatcounter.count === "function") window.goatcounter.count({ path: name, event: true }); };
-  if (window.goatcounter && window.goatcounter.count) send(); else setTimeout(send, 800);
 }
 
 
