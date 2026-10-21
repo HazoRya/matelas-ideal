@@ -890,12 +890,19 @@ var goatLoaded = false, goatQueue = [];
 // sur une connexion lente (navigateur Facebook, 3G), aucune étape n'est perdue.
 function goatFlush() {
   if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return false;
-  while (goatQueue.length) window.goatcounter.count({ path: goatQueue.shift(), event: true });
+  while (goatQueue.length) {
+    var n = goatQueue.shift();
+    // Une visite « normale » à l'arrivée : c'est elle qui garde la provenance (utm_campaign, site d'origine),
+    // que GoatCounter n'enregistre pas pour les étapes comptées en événements.
+    if (n === "__visite__") window.goatcounter.count({});
+    else window.goatcounter.count({ path: n, event: true });
+  }
   return true;
 }
 function track(name) {
   adEvent(name);
   if (!isGoatConfigured() || isLocalContext()) return;
+  if (name === "express_view") goatQueue.push("__visite__");
   if (goatQueue.length < 50) goatQueue.push(name);
   if (goatFlush()) return;
   if (!goatLoaded) {
