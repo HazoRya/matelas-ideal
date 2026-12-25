@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quel est mon matelas idéal ? Questionnaire literie express, en 1 minute | NOVA</title>
 <meta name="description" content="Questionnaire literie gratuit : quelques questions, un résumé clair en 1 minute. Pour aller plus loin, un diagnostic à domicile avec NOVA.">
-<meta name="theme-color" content="#04322A">
+<meta name="theme-color" content="#0E1726">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOVA">
@@ -94,33 +94,33 @@ const CONSENT_DAYS = 180;                                          // le choix e
 
 <style>
 /* ===== 2. DESIGN / CSS ===================================================== */
-/* Polices (licence SIL Open Font License, fichiers dans fonts/) */
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-500.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-600.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-sans-400.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-sans-500.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/dm-sans-600.woff2) format("woff2")}
+/* Police Figtree (licence SIL Open Font License, fichiers dans fonts/) */
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-regular.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/figtree-medium.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-semibold.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/figtree-bold.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/figtree-extrabold.woff2) format("woff2")}
 :root{
-  --nuit:#04322A;      /* fond : le vert NOVA, de nuit */
-  --salle:#0B4C3D;     /* mur de la scène, surfaces */
-  --ligne:#1F6352;     /* filets, bordures */
-  --menthe:#5DCAA5;    /* choix, progression, appel à l'action */
-  --lin:#EEF5F1;       /* texte, draps */
-  --lin-soft:#C9DDD4;  /* texte secondaire */
-  --mousse:#9DC4B6;    /* texte discret */
-  --lampe:#F2C46B;     /* lumière de la lampe, aube */
-  --encre:#04231B;     /* texte sur menthe */
+  --nuit:#0E1726;      /* fond : le bleu nuit NOVA */
+  --salle:#18253C;     /* mur de la scène, surfaces */
+  --ligne:#2A3650;     /* filets, bordures */
+  --menthe:#6D4AE8;    /* choix, appel à l'action (violet NOVA) */
+  --lin:#F1F4F9;       /* texte, draps */
+  --lin-soft:#C9D0DB;  /* texte secondaire */
+  --mousse:#AEB7C6;    /* texte discret */
+  --lampe:#F4BE6E;     /* jaune NOVA : lampe, titres, liens */
+  --encre:#FFFFFF;     /* texte sur violet */
   --erreur:#FFB3A1;
-  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
-  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nuit);color:var(--lin);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-h1,h2{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+h1,h2{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 p{margin:0}
-a{color:var(--menthe);text-underline-offset:3px}
+a{color:var(--lampe);text-underline-offset:3px}
 [hidden]{display:none !important}
 main:focus,[data-focus]:focus{outline:none}
 :focus-visible{outline:3px solid var(--lampe);outline-offset:3px;border-radius:10px}
@@ -129,12 +129,12 @@ main:focus,[data-focus]:focus{outline:none}
 /* Cadre */
 .app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .topbar{width:100%;max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
-.logo{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.06em;color:var(--lin);display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--menthe);flex:none}
+.logo{font-family:var(--sans);font-weight:800;font-size:23px;letter-spacing:.2em;color:var(--lin);display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--lampe);flex:none}
 .prog{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--mousse)}
 .dots{display:flex;gap:6px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--ligne);transition:background .3s ease,transform .3s ease}
-.dots i.on{background:var(--menthe)}
+.dots i.on{background:var(--lampe)}
 .dots i.now{background:var(--lin);transform:scale(1.25)}
 .layout{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 44px;display:grid;gap:20px;align-content:start}
 #view{min-width:0}
@@ -220,18 +220,18 @@ main:focus,[data-focus]:focus{outline:none}
 @keyframes ripple{0%{opacity:0;transform:translateY(4px)}30%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 
 /* demande envoyée : le jour se lève */
-.stage[data-screen="done"]{background:#0E5545}
+.stage[data-screen="done"]{background:#26365A}
 .stage[data-screen="done"] .sky{fill:#F4D8A4}
 .stage[data-screen="done"] .moon,.stage[data-screen="done"] .star{opacity:0}
 .stage[data-screen="done"] .sun{opacity:1;transform:translateY(0)}
 .stage[data-screen="done"] .glow{opacity:0}
-.stage[data-screen="done"] .shade{fill:#2A6B5A}
+.stage[data-screen="done"] .shade{fill:#33415E}
 
 /* Boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:17px;cursor:pointer;text-decoration:none;transition:background .2s ease,transform .12s ease}
 .btn:active{transform:scale(.985)}
 .btn-mint{background:var(--menthe);color:var(--encre)}
-.btn-mint:hover{background:#79D6B6}
+.btn-mint:hover{background:#7D5DF0}
 .btn-ghost{background:transparent;color:var(--lin);border-color:var(--ligne)}
 .btn-ghost:hover{border-color:var(--menthe)}
 .btn[disabled]{opacity:.65;cursor:wait}
@@ -244,7 +244,7 @@ main:focus,[data-focus]:focus{outline:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* Accueil */
-.hero h1{font-size:clamp(42px,10.4vw,66px);line-height:1;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,9.6vw,62px);line-height:1.04;margin-bottom:14px;color:var(--lampe)}
 .hero .sub{font-size:18.5px;color:var(--lin-soft);max-width:26em}
 .hero .facts{margin-top:8px;color:var(--mousse);font-size:16px}
 .start{margin-top:20px}
@@ -257,7 +257,7 @@ main:focus,[data-focus]:focus{outline:none}
 .ads-on .cookie-link{display:inline-flex}
 
 /* Bandeau cookies : « Refuser » et « Accepter » au même niveau */
-.consent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;max-width:560px;margin:0 auto;background:#062B23;border:1px solid var(--ligne);border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:fade .3s ease both}
+.consent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;max-width:560px;margin:0 auto;background:#121D30;border:1px solid var(--ligne);border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:fade .3s ease both}
 .consent-bar p{font-size:14.5px;line-height:1.45;color:var(--lin-soft)}
 .consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .consent-actions .btn{min-height:48px;padding:0 16px;font-size:16px;background:transparent;color:var(--lin);border-color:var(--lin-soft)}
@@ -277,7 +277,7 @@ main:focus,[data-focus]:focus{outline:none}
 .chip .txt{flex:1}
 .chip .hint{display:block;font-size:14.5px;color:var(--mousse);margin-top:2px}
 .chip[aria-checked="true"]{background:var(--menthe);border-color:var(--menthe);color:var(--encre)}
-.chip[aria-checked="true"] .hint{color:#0B3A2E}
+.chip[aria-checked="true"] .hint{color:rgba(255,255,255,.82)}
 .chip[aria-checked="true"] .ind{border-color:var(--encre)}
 .chip[aria-checked="true"] .ind::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--encre)}
 .chip.subtle{background:transparent;border-style:dashed;color:var(--lin-soft)}
@@ -287,7 +287,7 @@ main:focus,[data-focus]:focus{outline:none}
 
 /* Résumé */
 .result h1{font-size:clamp(40px,9vw,58px);line-height:1;margin:4px 0 14px}
-.lead{font-family:var(--serif);font-variant-numeric:lining-nums;font-weight:500;font-size:clamp(23px,5.4vw,28px);line-height:1.25}
+.lead{font-family:var(--serif);font-variant-numeric:lining-nums;font-weight:600;font-size:clamp(23px,5.4vw,28px);line-height:1.25}
 .note{margin-top:10px;color:var(--mousse);font-size:15.5px}
 .summary{margin:24px 0 0;border-top:1px solid var(--ligne)}
 .srow{display:grid;gap:2px;padding:15px 0;border-bottom:1px solid var(--ligne)}
@@ -297,10 +297,10 @@ main:focus,[data-focus]:focus{outline:none}
 .srow .sub{display:block;font-family:var(--sans);font-weight:400;font-size:15px;color:var(--lin-soft);margin-top:5px;line-height:1.45}
 .cta{margin-top:28px;background:var(--menthe);color:var(--encre);border-radius:26px;padding:28px 24px}
 .cta h2{font-size:clamp(29px,6.6vw,38px);line-height:1.04;font-weight:600;margin-bottom:10px}
-.cta p{color:#0B3A2E;margin-bottom:20px}
-.cta .btn{width:100%;background:var(--encre);color:var(--lin)}
-.cta .btn:hover{background:#0B3A2E}
-.cta .fine{color:#0B3A2E;text-align:center;margin:12px 0 0}
+.cta p{color:rgba(255,255,255,.9);margin-bottom:20px}
+.cta .btn{width:100%;background:var(--lampe);color:var(--nuit)}
+.cta .btn:hover{background:#F7CD8C}
+.cta .fine{color:rgba(255,255,255,.82);text-align:center;margin:12px 0 0}
 .row-btns{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:14px}
 
 /* Demande de rendez-vous */
@@ -315,8 +315,8 @@ main:focus,[data-focus]:focus{outline:none}
 .fields{display:grid;gap:14px;margin-top:26px}
 @media (min-width:520px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
 .field label{display:block;font-weight:500;font-size:16px;margin-bottom:6px}
-.input{width:100%;min-height:54px;background:#03291F;border:1.5px solid var(--ligne);border-radius:14px;padding:0 16px;font-size:17px;color:var(--lin)}
-.input:focus{border-color:var(--menthe);outline:none;box-shadow:0 0 0 3px rgba(93,202,165,.25)}
+.input{width:100%;min-height:54px;background:#121D30;border:1.5px solid var(--ligne);border-radius:14px;padding:0 16px;font-size:17px;color:var(--lin)}
+.input:focus{border-color:var(--menthe);outline:none;box-shadow:0 0 0 3px rgba(109,74,232,.3)}
 .input[aria-invalid="true"]{border-color:var(--erreur)}
 .zone-note{margin-top:10px;font-size:14.5px;color:var(--lin-soft)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -352,75 +352,75 @@ main:focus,[data-focus]:focus{outline:none}
       <svg class="scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMax meet" focusable="false">
         <defs><clipPath id="win"><rect x="298" y="42" width="128" height="100" rx="4"/></clipPath></defs>
         <!-- sol -->
-        <rect x="-600" y="262" width="1680" height="420" fill="#084034"/>
+        <rect x="-600" y="262" width="1680" height="420" fill="#111D31"/>
         <!-- halo de la lampe -->
-        <g class="glow"><circle cx="40" cy="160" r="78" fill="#F2C46B" opacity=".06"/><circle cx="40" cy="160" r="46" fill="#F2C46B" opacity=".09"/></g>
+        <g class="glow"><circle cx="40" cy="160" r="78" fill="#F4BE6E" opacity=".06"/><circle cx="40" cy="160" r="46" fill="#F4BE6E" opacity=".09"/></g>
         <!-- fenêtre -->
         <g clip-path="url(#win)">
-          <rect class="sky" x="298" y="42" width="128" height="100" fill="#06302A"/>
+          <rect class="sky" x="298" y="42" width="128" height="100" fill="#0B1422"/>
           <circle class="sun" cx="362" cy="148" r="24" fill="#F7B955"/>
-          <g class="moon"><circle cx="398" cy="70" r="11" fill="#EEF5F1"/><circle class="sky" cx="404" cy="66" r="10" fill="#06302A"/></g>
-          <circle class="star" cx="320" cy="62" r="1.3" fill="#EEF5F1"/><circle class="star" cx="346" cy="98" r="1" fill="#EEF5F1"/><circle class="star" cx="384" cy="120" r="1.2" fill="#EEF5F1"/>
+          <g class="moon"><circle cx="398" cy="70" r="11" fill="#F1F4F9"/><circle class="sky" cx="404" cy="66" r="10" fill="#0B1422"/></g>
+          <circle class="star" cx="320" cy="62" r="1.3" fill="#F1F4F9"/><circle class="star" cx="346" cy="98" r="1" fill="#F1F4F9"/><circle class="star" cx="384" cy="120" r="1.2" fill="#F1F4F9"/>
         </g>
-        <rect x="298" y="42" width="128" height="100" rx="4" fill="none" stroke="#2A6B5A" stroke-width="4"/>
-        <line x1="362" y1="42" x2="362" y2="142" stroke="#2A6B5A" stroke-width="3"/>
-        <rect class="sash" x="362" y="44" width="62" height="96" fill="#0D5544" fill-opacity=".45" stroke="#3B8371" stroke-width="3" vector-effect="non-scaling-stroke"/>
-        <rect x="290" y="140" width="144" height="6" rx="2" fill="#2A6B5A"/>
-        <rect x="282" y="30" width="182" height="5" rx="2.5" fill="#2A6B5A"/>
-        <path class="curtain" d="M434 35 C 442 72, 430 112, 446 170 L 458 170 C 448 114, 458 72, 452 35 Z" fill="#1D6150"/>
+        <rect x="298" y="42" width="128" height="100" rx="4" fill="none" stroke="#33415E" stroke-width="4"/>
+        <line x1="362" y1="42" x2="362" y2="142" stroke="#33415E" stroke-width="3"/>
+        <rect class="sash" x="362" y="44" width="62" height="96" fill="#1F2B44" fill-opacity=".45" stroke="#4A5878" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        <rect x="290" y="140" width="144" height="6" rx="2" fill="#33415E"/>
+        <rect x="282" y="30" width="182" height="5" rx="2.5" fill="#33415E"/>
+        <path class="curtain" d="M434 35 C 442 72, 430 112, 446 170 L 458 170 C 448 114, 458 72, 452 35 Z" fill="#4B3A9E"/>
         <!-- l'air qui circule -->
-        <g class="breeze" fill="none" stroke="#BFE6D8" stroke-width="2" stroke-linecap="round">
+        <g class="breeze" fill="none" stroke="#D9DEE8" stroke-width="2" stroke-linecap="round">
           <path class="b1" d="M300 88 C 276 82, 258 96, 232 90 C 214 86, 204 94, 186 92"/>
           <path class="b2" d="M300 110 C 280 106, 262 118, 236 112 C 222 109, 214 114, 204 113"/>
           <path class="b3" d="M300 66 C 284 62, 270 70, 250 66"/>
         </g>
         <!-- chevet et lampe -->
-        <rect x="12" y="206" width="54" height="56" rx="4" fill="#06372C"/>
-        <line x1="18" y1="230" x2="60" y2="230" stroke="#1D6150" stroke-width="2"/>
-        <rect x="33" y="196" width="14" height="10" rx="2" fill="#1D6150"/>
-        <line x1="40" y1="172" x2="40" y2="196" stroke="#1D6150" stroke-width="3"/>
-        <path class="shade" d="M24 174 L56 174 L49 150 L31 150 Z" fill="#2A6B5A"/>
+        <rect x="12" y="206" width="54" height="56" rx="4" fill="#0E1929"/>
+        <line x1="18" y1="230" x2="60" y2="230" stroke="#2B3854" stroke-width="2"/>
+        <rect x="33" y="196" width="14" height="10" rx="2" fill="#2B3854"/>
+        <line x1="40" y1="172" x2="40" y2="196" stroke="#2B3854" stroke-width="3"/>
+        <path class="shade" d="M24 174 L56 174 L49 150 L31 150 Z" fill="#33415E"/>
         <!-- tête de lit -->
-        <rect x="70" y="138" width="18" height="124" rx="6" fill="#1D6150"/>
+        <rect x="70" y="138" width="18" height="124" rx="6" fill="#2B3854"/>
         <!-- lit -->
         <g class="bed">
-          <rect x="96" y="248" width="10" height="14" rx="2" fill="#16574A"/>
-          <rect x="420" y="248" width="10" height="14" rx="2" fill="#16574A"/>
-          <rect x="86" y="226" width="352" height="24" rx="5" fill="#16574A"/>
+          <rect x="96" y="248" width="10" height="14" rx="2" fill="#25314B"/>
+          <rect x="420" y="248" width="10" height="14" rx="2" fill="#25314B"/>
+          <rect x="86" y="226" width="352" height="24" rx="5" fill="#25314B"/>
           <g class="mat-flat">
-            <rect x="88" y="192" width="348" height="36" rx="10" fill="#A9D6C4"/>
-            <line x1="94" y1="207" x2="430" y2="207" stroke="#86C2AD" stroke-width="2"/>
+            <rect x="88" y="192" width="348" height="36" rx="10" fill="#BCC6D6"/>
+            <line x1="94" y1="207" x2="430" y2="207" stroke="#9FAAC0" stroke-width="2"/>
           </g>
           <g class="mat-sag">
-            <path d="M88 202 Q88 192 98 192 L176 192 Q262 208 348 192 L426 192 Q436 192 436 202 L436 220 Q436 228 428 228 L96 228 Q88 228 88 220 Z" fill="#A9D6C4"/>
-            <path d="M94 208 L176 208 Q262 218 348 208 L430 208" fill="none" stroke="#86C2AD" stroke-width="2"/>
+            <path d="M88 202 Q88 192 98 192 L176 192 Q262 208 348 192 L426 192 Q436 192 436 202 L436 220 Q436 228 428 228 L96 228 Q88 228 88 220 Z" fill="#BCC6D6"/>
+            <path d="M94 208 L176 208 Q262 218 348 208 L430 208" fill="none" stroke="#9FAAC0" stroke-width="2"/>
           </g>
-          <rect class="pillow2" x="112" y="175" width="64" height="20" rx="10" fill="#C3E2D6"/>
-          <rect x="98" y="182" width="66" height="20" rx="10" fill="#EEF5F1"/>
+          <rect class="pillow2" x="112" y="175" width="64" height="20" rx="10" fill="#D5DBE6"/>
+          <rect x="98" y="182" width="66" height="20" rx="10" fill="#F1F4F9"/>
           <g class="d-made">
-            <path d="M292 208 L292 189 Q292 181 300 181 L428 181 Q436 181 436 189 L436 208 Q364 212 292 208 Z" fill="#EEF5F1"/>
-            <line x1="300" y1="193" x2="428" y2="193" stroke="#C3E2D6" stroke-width="2"/>
+            <path d="M292 208 L292 189 Q292 181 300 181 L428 181 Q436 181 436 189 L436 208 Q364 212 292 208 Z" fill="#F1F4F9"/>
+            <line x1="300" y1="193" x2="428" y2="193" stroke="#D5DBE6" stroke-width="2"/>
           </g>
           <g class="sleepers">
             <g class="s s2" transform="translate(16 -8)">
-              <circle class="head" cx="146" cy="178" r="12" fill="#6FAE98"/>
-              <path class="d-dos" d="M158 208 L158 190 C 168 181, 196 178, 230 180 C 268 182, 300 185, 340 185 C 368 185, 388 176, 402 179 C 418 182, 430 189, 436 196 L436 208 Q298 212 158 208 Z" fill="#B5D9CB"/>
-              <path class="d-cote" d="M158 208 L158 186 C 166 173, 194 168, 220 172 C 240 175, 254 158, 284 157 C 312 156, 324 171, 344 172 C 368 173, 390 179, 408 186 C 422 190, 432 193, 436 197 L436 208 Q298 212 158 208 Z" fill="#B5D9CB"/>
-              <path class="d-ventre" d="M158 208 L158 193 C 172 187, 210 187, 250 187 C 290 187, 318 185, 346 187 C 380 189, 410 191, 436 197 L436 208 Q298 212 158 208 Z" fill="#B5D9CB"/>
+              <circle class="head" cx="146" cy="178" r="12" fill="#8792AB"/>
+              <path class="d-dos" d="M158 208 L158 190 C 168 181, 196 178, 230 180 C 268 182, 300 185, 340 185 C 368 185, 388 176, 402 179 C 418 182, 430 189, 436 196 L436 208 Q298 212 158 208 Z" fill="#C8D0DE"/>
+              <path class="d-cote" d="M158 208 L158 186 C 166 173, 194 168, 220 172 C 240 175, 254 158, 284 157 C 312 156, 324 171, 344 172 C 368 173, 390 179, 408 186 C 422 190, 432 193, 436 197 L436 208 Q298 212 158 208 Z" fill="#C8D0DE"/>
+              <path class="d-ventre" d="M158 208 L158 193 C 172 187, 210 187, 250 187 C 290 187, 318 185, 346 187 C 380 189, 410 191, 436 197 L436 208 Q298 212 158 208 Z" fill="#C8D0DE"/>
             </g>
             <g class="s s1">
-              <circle class="head" cx="146" cy="178" r="12" fill="#8CC8B3"/>
-              <g class="duvets" fill="#EEF5F1" stroke="#C3E2D6" stroke-width="1.5">
+              <circle class="head" cx="146" cy="178" r="12" fill="#A6B1C6"/>
+              <g class="duvets" fill="#F1F4F9" stroke="#D5DBE6" stroke-width="1.5">
                 <path class="d-dos" d="M158 208 L158 190 C 168 181, 196 178, 230 180 C 268 182, 300 185, 340 185 C 368 185, 388 176, 402 179 C 418 182, 430 189, 436 196 L436 208 Q298 212 158 208 Z"/>
                 <path class="d-cote" d="M158 208 L158 186 C 166 173, 194 168, 220 172 C 240 175, 254 158, 284 157 C 312 156, 324 171, 344 172 C 368 173, 390 179, 408 186 C 422 190, 432 193, 436 197 L436 208 Q298 212 158 208 Z"/>
                 <path class="d-ventre" d="M158 208 L158 193 C 172 187, 210 187, 250 187 C 290 187, 318 185, 346 187 C 380 189, 410 191, 436 197 L436 208 Q298 212 158 208 Z"/>
               </g>
             </g>
           </g>
-          <g class="ripple" fill="none" stroke="#5DCAA5" stroke-width="2" stroke-linecap="round">
+          <g class="ripple" fill="none" stroke="#F4BE6E" stroke-width="2" stroke-linecap="round">
             <path d="M262 150 q8 -8 16 0"/><path d="M255 142 q15 -13 30 0"/>
           </g>
-          <g class="dim" stroke="#5DCAA5" stroke-width="1.5">
+          <g class="dim" stroke="#F4BE6E" stroke-width="1.5">
             <line x1="88" y1="279" x2="436" y2="279"/><line x1="88" y1="273" x2="88" y2="285"/><line x1="436" y1="273" x2="436" y2="285"/>
           </g>
         </g>
