@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quel est mon matelas idéal ? Diagnostic literie gratuit | NOVA</title>
-<meta name="description" content="Diagnostic literie gratuit en 3 minutes : matelas, dimension et points à vérifier adaptés à votre profil. Sans marque imposée. Proposé par NOVA.">
+<title>Quel est mon matelas idéal ? Questionnaire literie gratuit | NOVA</title>
+<meta name="description" content="Questionnaire literie gratuit en 3 minutes : matelas, dimension et points à vérifier adaptés à votre profil. Sans marque imposée. Proposé par NOVA.">
 <meta name="theme-color" content="#F5F1EA">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://diagnostic.nova-ameublement.fr/complet.html">
@@ -12,10 +12,10 @@
 <meta property="og:site_name" content="NOVA">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://diagnostic.nova-ameublement.fr/complet.html">
-<meta property="og:title" content="Quel est mon matelas idéal ? Diagnostic literie gratuit">
+<meta property="og:title" content="Quel est mon matelas idéal ? Questionnaire literie gratuit">
 <meta property="og:description" content="Répondez à quelques questions et découvrez les caractéristiques de literie adaptées à votre profil. Gratuit, environ 3 minutes, sans marque imposée.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Quel est mon matelas idéal ? Diagnostic literie gratuit">
+<meta name="twitter:title" content="Quel est mon matelas idéal ? Questionnaire literie gratuit">
 <meta name="twitter:description" content="Gratuit, environ 3 minutes, sans marque imposée. Proposé par NOVA.">
 <noscript><style>[data-slot="start"]{display:none}</style></noscript>
 
@@ -225,16 +225,16 @@ const EXPERTISE_LEVELS = {
     calloutTitle: "Une vérification sur place peut affiner votre projet",
     calloutText:  "Certaines informations gagneraient à être vérifiées, sans difficulté majeure à ce stade.",
     ctaTitle:     "Vous connaissez maintenant votre profil. Affinons-le ensemble.",
-    ctaIntro:     "",
-    ctaLabel:     "Prendre rendez-vous avec NOVA",
+    ctaIntro:     "Pour passer de ce profil à un choix concret : le diagnostic literie à domicile, 69 €, déplacement compris dans un rayon de 40 km autour de Chinon, Tours et son agglomération inclus. Premier appel gratuit.",
+    ctaLabel:     "Le diagnostic literie à domicile",
     showOfferList: true
   },
   recommandee: {             // C — au moins un élément important peut réellement modifier le projet
-    calloutTitle: "Une expertise à domicile est recommandée",
+    calloutTitle: "Un diagnostic à domicile est recommandé",
     calloutText:  "Un ou plusieurs éléments peuvent réellement modifier votre projet et se vérifient sur place.",
     ctaTitle:     "Vous connaissez maintenant votre profil. Vérifions votre installation réelle.",
-    ctaIntro:     "",
-    ctaLabel:     "Prendre rendez-vous avec NOVA",
+    ctaIntro:     "Pour passer de ce profil à un choix concret : le diagnostic literie à domicile, 69 €, déplacement compris dans un rayon de 40 km autour de Chinon, Tours et son agglomération inclus. Premier appel gratuit.",
+    ctaLabel:     "Le diagnostic literie à domicile",
     showOfferList: true
   }
 };
@@ -244,7 +244,7 @@ const NOVA_OFFERS = [
   {
     id: "expertise",
     enabled: true,
-    title: "Expertise NOVA à domicile",
+    title: "Diagnostic literie à domicile · 69 €",
     bullets: [
       "analyse du matelas actuel",
       "analyse du sommier",
@@ -254,9 +254,9 @@ const NOVA_OFFERS = [
       "cohérence avec votre nouveau projet",
       "présentation d'échantillons de mousses, ressorts, tissus et coloris lorsque disponibles",
       "recommandations affinées",
-      "possibilité d'accompagnement en magasin"
+      "accompagnement en magasin possible ensuite, si vous le souhaitez"
     ],
-    ctaLabel: "Prendre rendez-vous avec NOVA",
+    ctaLabel: "Le diagnostic literie à domicile",
     urlKey: "NOVA_BOOKING_URL"
   },
   {
@@ -490,7 +490,7 @@ p{margin:0}
     <!-- Page d'entrée : contenu présent dès le chargement (moteurs de recherche, lecteurs sans JavaScript).
          Le JavaScript réutilise ce modèle : les « slots » sont remplis dynamiquement (reprise, bouton). -->
     <section class="shell landing">
-      <p class="brand">Un diagnostic proposé par NOVA</p>
+      <p class="brand">Un questionnaire proposé par NOVA</p>
       <h1 class="hero-title" tabindex="-1" data-focus>Quel est mon matelas idéal ?</h1>
       <p class="hero-sub">Découvrez gratuitement les caractéristiques de literie adaptées à votre profil : quelques questions simples, sans jargon.</p>
       <div data-slot="resume"></div>
@@ -501,17 +501,16 @@ p{margin:0}
         <li><span class="ck" aria-hidden="true"></span><span>Aucune marque ni référence commerciale imposée</span></li>
         <li><span class="ck" aria-hidden="true"></span><span>Aucune coordonnée nécessaire pour obtenir votre résultat</span></li>
       </ul>
-      <div data-slot="start"><button type="button" class="btn btn-primary" data-action="start">Commencer mon diagnostic</button></div>
-      <p class="fine">Vos réponses restent sur votre appareil. Ce diagnostic ne constitue pas un avis médical.</p>
+      <div data-slot="start"><button type="button" class="btn btn-primary" data-action="start">Commencer le questionnaire</button></div>
+      <p class="fine">Vos réponses restent sur votre appareil. Ce questionnaire ne constitue pas un avis médical.</p>
       <noscript><p class="fine">Le questionnaire a besoin de JavaScript pour fonctionner. Vous pouvez l'activer dans votre navigateur, ou contacter NOVA directement sur <a href="https://nova-ameublement.fr/">nova-ameublement.fr</a>.</p></noscript>
     </section>
     <section class="shell about-diag" id="comment-ca-marche">
-      <h2>Comment fonctionne ce diagnostic ?</h2>
-      <p>En environ 3 minutes, vous décrivez votre façon de dormir, votre lit et votre matelas actuels, et ce que vous attendez de votre prochaine literie. Le diagnostic en déduit un profil : les caractéristiques susceptibles de vous convenir (technologies de matelas, dimension, accueil et soutien) et les points à vérifier à l'essai.</p>
-      <p>Ce n'est pas un classement de produits : le diagnostic ne cite aucune marque et ne vous oriente vers aucune référence commerciale. Le choix final se confirme à l'essai, avec un conseiller.</p>
-      <h2>Qui propose ce diagnostic ?</h2>
-      <p>Ce diagnostic est proposé par <a href="https://nova-ameublement.fr/">NOVA</a>, service de conseil en ameublement et literie en Maine-et-Loire, Indre-et-Loire et Vienne. Il analyse vos besoins indépendamment des marges, promotions et commissions commerciales. Lorsqu'une relation rémunérée existe avec un partenaire, elle est annoncée clairement.</p>
-      <!-- TEXTE DE TRANSPARENCE (commissions) : formulation à faire valider juridiquement. Elle doit rester identique à celle du site principal. -->
+      <h2>Comment fonctionne ce questionnaire ?</h2>
+      <p>En environ 3 minutes, vous décrivez votre façon de dormir, votre lit et votre matelas actuels, et ce que vous attendez de votre prochaine literie. Le questionnaire en déduit un profil : les caractéristiques susceptibles de vous convenir (technologies de matelas, dimension, accueil et soutien) et les points à vérifier à l'essai.</p>
+      <p>Ce n'est pas un classement de produits : le questionnaire ne cite aucune marque et ne vous oriente vers aucune référence commerciale. Le choix final se confirme à l'essai.</p>
+      <h2>Qui propose ce questionnaire ?</h2>
+      <p><a href="https://nova-ameublement.fr/">NOVA</a>, conseil indépendant en literie et mobilier à Chinon, Saumur et Tours. NOVA est payée uniquement par ses clients, jamais par les magasins : le questionnaire ne cite aucune marque et ne vous oriente vers aucun vendeur.</p>
     </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -921,7 +920,7 @@ const RULES = {
   /* Couple : le R1 identifie les besoins, le rendez-vous détermine le compromis */
   "K-01": { family: "Couple", origin: "S", maxConfidence: "moyenne", title: "Couple : besoins individuels identifiés séparément (accueil, soutien) sans fausse précision" },
   "K-02": { family: "Couple", origin: "S", maxConfidence: "moyenne", title: "Couple : convergences entre les deux profils" },
-  "K-03": { family: "Couple", origin: "S", maxConfidence: "moyenne", title: "Couple : divergences → compromis déterminé au rendez-vous puis confirmé à l'essai ; jamais de technologie, fermeté ou construction précises en R1" },
+  "K-03": { family: "Couple", origin: "S", maxConfidence: "moyenne", title: "Couple : divergences → compromis déterminé au diagnostic à domicile puis confirmé à l'essai ; jamais de technologie, fermeté ou construction précises en R1" },
   /* Besoin d'expertise */
   "E-01": { family: "Expertise", origin: "S", maxConfidence: "aucune", title: "Niveau B « utile pour affiner » : information à vérifier, sans difficulté majeure" },
   "E-02": { family: "Expertise", origin: "S", maxConfidence: "aucune", title: "Niveau A « non nécessaire à ce stade » : rien d'important à vérifier sur place" },
@@ -1632,10 +1631,10 @@ function buildCouple(ctx) {
     div.push("Vos gabarits diffèrent sensiblement : le soutien attendu peut ne pas être le même pour chacun.");
   }
   var both = A.known && B.known, text;
-  if (!both) text = "Le profil " + (A.known ? "de votre partenaire" : "de l'un de vous deux") + " est encore trop peu renseigné pour dégager ses besoins : ils se préciseront lors du rendez-vous puis à l'essai.";
-  else if (types.accueil_soutien) text = "Vos deux profils présentent des besoins différents. Votre future literie devra concilier un accueil adapté à l'un et un soutien suffisamment présent pour l'autre. Le compromis précis sera déterminé lors du rendez-vous puis confirmé à l'essai.";
-  else if (div.length) text = "Vos deux profils présentent des besoins différents. Votre future literie devra concilier vos deux attentes. Le compromis précis sera déterminé lors du rendez-vous puis confirmé à l'essai.";
-  else text = "Vos deux profils se rejoignent sur l'essentiel. Les réglages précis seront déterminés lors du rendez-vous puis confirmés à l'essai.";
+  if (!both) text = "Le profil " + (A.known ? "de votre partenaire" : "de l'un de vous deux") + " est encore trop peu renseigné pour dégager ses besoins : ils se préciseront lors du diagnostic à domicile puis à l'essai.";
+  else if (types.accueil_soutien) text = "Vos deux profils présentent des besoins différents. Votre future literie devra concilier un accueil adapté à l'un et un soutien suffisamment présent pour l'autre. Le compromis précis sera déterminé lors du diagnostic à domicile puis confirmé à l'essai.";
+  else if (div.length) text = "Vos deux profils présentent des besoins différents. Votre future literie devra concilier vos deux attentes. Le compromis précis sera déterminé lors du diagnostic à domicile puis confirmé à l'essai.";
+  else text = "Vos deux profils se rejoignent sur l'essentiel. Les réglages précis seront déterminés lors du diagnostic à domicile puis confirmés à l'essai.";
   if (conv.length && ruleEnabled("K-02")) {
     fire(ctx, "K-02", conv.length + " convergence(s)");
     addC(ctx, { id: "couple.convergences", rubric: "couple", section: "couple", order: 3, label: "Ce que vous avez en commun", text: "", status: "PROBABLE", confidence: "moyenne",
@@ -1645,11 +1644,11 @@ function buildCouple(ctx) {
     fire(ctx, "K-03", div.join(" | "));
     addC(ctx, { id: "couple.divergences", rubric: "couple", section: "couple", order: 4, label: "Ce qui diffère", text: "", status: "PROBABLE", confidence: "moyenne",
       rules: ["K-03"], inputs: ["q3", "qp2", "q17", "qp3", "q12", "qp6"], extra: { items: div } });
-    addReason(ctx, "K-03", "besoins_differents", "vos deux profils, dont les besoins diffèrent et se concilient lors du rendez-vous", "B");
+    addReason(ctx, "K-03", "besoins_differents", "vos deux profils, dont les besoins diffèrent et se concilient lors du diagnostic à domicile", "B");
   }
   if (ruleEnabled("K-03")) {
     addC(ctx, { id: "couple.compromis", rubric: "couple", section: "couple", order: 5, label: "Pour votre future literie", text: text,
-      note: "La technologie précise, la fermeté, la construction du matelas et le choix final seront déterminés lors du rendez-vous, puis confirmés à l'essai.",
+      note: "La technologie précise, la fermeté, la construction du matelas et le choix final seront déterminés lors du diagnostic à domicile, puis confirmés à l'essai.",
       status: both ? "PROBABLE" : "A_DETERMINER", confidence: both ? "moyenne" : "faible", rules: ["K-03"], inputs: ["q3", "qp2"], extra: { divergent: div.length > 0, types: types } });
   }
   ctx.couple = { needs: { self: A, partner: B }, convergences: conv, divergences: div, types: types };
@@ -1683,7 +1682,7 @@ function buildPoints(ctx) {
   if (F.problems.indexOf("retourner") >= 0) point("Facilité à vous retourner sur les matelas testés", "Vous signalez une difficulté à vous retourner.", ["L-01"], ["q7"]);
   if (F.problems.indexOf("enfoncement") >= 0) point("Sensation d'enfoncement sur les matelas testés", "Vous trouvez votre literie actuelle trop enveloppante.", ["L-01"], ["q7"]);
   if (ctx.accueil && ctx.accueil.extra.conflict) point("Sensation d'accueil : à trancher entre ce que vous souhaitez et ce que vous reprochez à votre literie actuelle", "Ces deux éléments ne vont pas dans le même sens.", ["A-05", "E-03"], ["q7", "q12"]);
-  if (ctx.couple && ctx.couple.divergences.length) point("Essai à deux : vos besoins diffèrent, à comparer ensemble sur les mêmes matelas", "Le compromis précis se détermine lors du rendez-vous, puis se confirme à l'essai.", ["K-03"], ["q3", "qp2", "q12", "qp6"]);
+  if (ctx.couple && ctx.couple.divergences.length) point("Essai à deux : vos besoins diffèrent, à comparer ensemble sur les mêmes matelas", "Le compromis précis se détermine lors du diagnostic à domicile, puis se confirme à l'essai.", ["K-03"], ["q3", "qp2", "q12", "qp6"]);
   if (ctx.maintien && ctx.maintien.status === "A_DETERMINER" && (F.problems.indexOf("souple") >= 0 || F.problems.indexOf("creux") >= 0 || F.problems.indexOf("maintien") >= 0)) {
     point("Maintien ressenti (dos et bassin), à comparer entre plusieurs matelas", "Vos réponses évoquent le maintien sans permettre de conclure à distance.", ["A-06"], ["q7"]);
   }
@@ -1768,10 +1767,10 @@ function buildProfile(ctx) {
   ctx.conclusions.forEach(function (c) { if (c.id === "tech.ressorts_ensaches") parts.push("les ressorts ensachés parmi les technologies à essayer"); if (c.id === "tech.memoire_examiner") parts.push("la mémoire de forme parmi les technologies à essayer"); });
   var v = byId(ctx, "ventilation"); if (v && v.status === "PROBABLE" && v.extra.level !== "faible") parts.push("une attention particulière à la fraîcheur");
   var ind = byId(ctx, "independance"); if (ind && ind.status === "PROBABLE" && ind.extra.level && ind.extra.level !== "faible") parts.push("l'indépendance de couchage comme critère important");
-  if (ctx.couple && ctx.couple.divergences.length) parts.push("un compromis entre vos deux profils, à définir lors du rendez-vous");
+  if (ctx.couple && ctx.couple.divergences.length) parts.push("un compromis entre vos deux profils, à définir lors du diagnostic à domicile");
   var synth = parts.length
-    ? "En résumé : " + parts.join(" ; ") + ". Le reste se précisera lors du rendez-vous, puis à l'essai."
-    : "Vos réponses ne suffisent pas encore à dégager une orientation précise : le rendez-vous puis l'essai permettront de l'affiner.";
+    ? "En résumé : " + parts.join(" ; ") + ". Le reste se précisera lors du diagnostic à domicile, puis à l'essai."
+    : "Vos réponses ne suffisent pas encore à dégager une orientation précise : le diagnostic à domicile puis l'essai permettront de l'affiner.";
   return { summary: s.join(" "), synthese: synth };
 }
 
@@ -1968,10 +1967,10 @@ function renderLanding() {
     if (r.status === "completed") {
       h += '<p>Votre fiche « Votre matelas idéal » est déjà disponible sur cet appareil.</p><div class="row-btns">' +
            '<button type="button" class="btn btn-primary" data-action="view-fiche">Revoir ma fiche</button>' +
-           '<button type="button" class="btn btn-ghost" data-action="restart">Refaire le diagnostic</button></div>';
+           '<button type="button" class="btn btn-ghost" data-action="restart">Refaire le questionnaire</button></div>';
     } else {
-      h += '<p>Vous avez un diagnostic en cours. Souhaitez-vous le reprendre là où vous vous êtes arrêté(e) ?</p><div class="row-btns">' +
-           '<button type="button" class="btn btn-primary" data-action="resume">Reprendre mon diagnostic</button>' +
+      h += '<p>Vous avez un questionnaire en cours. Souhaitez-vous le reprendre là où vous vous êtes arrêté(e) ?</p><div class="row-btns">' +
+           '<button type="button" class="btn btn-primary" data-action="resume">Reprendre le questionnaire</button>' +
            '<button type="button" class="btn btn-ghost" data-action="restart">Recommencer</button></div>';
     }
     h += '</div>';
@@ -2200,7 +2199,7 @@ function showExit(push) {
   if (push) pushHistory({ view: "exit" }); else replaceHistory({ view: "exit" });
   setView('<section class="shell exit"><button type="button" class="back" data-action="back">' + ARROW + 'Retour</button>' +
     '<h1 tabindex="-1" data-focus style="margin-top:28px">Votre projet nécessite une approche différente.</h1>' +
-    '<p>Ce diagnostic est conçu pour choisir la literie d\'un logement personnel, pour une ou deux personnes. Pour un gîte, une location, une chambre d\'hôtes ou un projet professionnel, mieux vaut en parler directement.</p>' +
+    '<p>Ce questionnaire est conçu pour choisir la literie d\'un logement personnel, pour une ou deux personnes. Pour un gîte, une location, une chambre d\'hôtes ou un projet professionnel, mieux vaut en parler directement.</p>' +
     (FOIRE_MODE
       ? '<p class="cta-intro">Un conseiller présent et disponible sur place peut en discuter avec vous tout de suite.</p>'
       : '<button type="button" class="btn btn-brass" data-action="cta-exit">Parler de mon projet avec NOVA</button>') +
@@ -2325,7 +2324,7 @@ function ficheSection(title, inner) { return '<section class="sect"><h2>' + esc(
 
 function ficheHtml(r) {
   var h = '<article class="shell fiche">';
-  h += '<header class="fiche-head"><p class="eyebrow">Fiche technique cible · diagnostic à distance</p>' +
+  h += '<header class="fiche-head"><p class="eyebrow">Fiche technique cible · questionnaire en ligne</p>' +
        '<h1 tabindex="-1" data-focus>Votre matelas idéal</h1><p class="date">Établie le ' + esc(formatDate(r.generatedAt)) + ' · d\'après vos réponses</p></header>';
 
   h += ficheSection("Votre profil en quelques mots", '<p class="lead">' + esc(r.profile.summary) + '</p><p class="synth">' + esc(r.profile.synthese) + '</p>');
@@ -2370,7 +2369,7 @@ function ficheHtml(r) {
   h += '<footer class="foot"><p>Cette fiche décrit des caractéristiques susceptibles de vous convenir. Elle ne désigne aucun produit ni aucune marque, et ne constitue pas un avis médical.</p>' +
        '<p>Vos réponses restent sur votre appareil dans cette version.</p>' +
        '<div class="row-btns"><button type="button" class="btn btn-link" data-action="edit">Modifier mes réponses</button>' +
-       '<button type="button" class="btn btn-link" data-action="restart">Refaire le diagnostic</button>' +
+       '<button type="button" class="btn btn-link" data-action="restart">Refaire le questionnaire</button>' +
        '<button type="button" class="btn btn-link" data-action="print">Imprimer ma fiche</button></div></footer>';
   if (IS_DEBUG) h += debugPanelHtml(r);
   return h + '</article>';
@@ -2442,7 +2441,7 @@ function ctaHtml(r) {
    ici, sur consentement explicite (case à cocher) — le reste du diagnostic demeure local à l'appareil. */
 function recontactHtml() {
   return '<div class="recontact"><h3>Ou laissez-nous vos coordonnées, on vous rappelle</h3>' +
-    '<p class="cta-intro">Un conseiller NOVA vous recontacte pour en discuter et, si besoin, organiser un rendez-vous chez vous.</p>' +
+    '<p class="cta-intro">NOVA vous rappelle pour le premier appel, gratuit et sans engagement.</p>' +
     '<div class="field-group">' +
     '<input type="text" data-rc="nom" placeholder="Prénom & nom" autocomplete="name" aria-label="Prénom et nom">' +
     '<input type="tel" data-rc="tel" placeholder="Téléphone" autocomplete="tel" aria-label="Téléphone">' +
@@ -2473,7 +2472,7 @@ function onRecontactSubmit() {
   var btn = viewEl.querySelector('[data-action="recontact-submit"]');
   if (btn) { btn.disabled = true; btn.textContent = "Envoi…"; }
   var payload = {
-    _subject: "Nouvelle demande de rappel — Diagnostic literie",
+    _subject: "Nouvelle demande de rappel — Questionnaire literie",
     source: "diagnostic_r1",
     nom: nom || "(non renseigné)", telephone: tel, email: email || "(non renseigné)",
     consentement: "oui", profil: recontactSummary(state.result), date: new Date().toISOString()

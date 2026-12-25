@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quel est mon matelas idéal ? Diagnostic express en 1 minute | NOVA</title>
-<meta name="description" content="Diagnostic literie express et gratuit : quelques questions, un résumé clair en 1 minute, puis un rendez-vous avec un conseiller NOVA si vous le souhaitez.">
+<title>Quel est mon matelas idéal ? Questionnaire literie express, en 1 minute | NOVA</title>
+<meta name="description" content="Questionnaire literie gratuit : quelques questions, un résumé clair en 1 minute. Pour aller plus loin, un diagnostic à domicile avec NOVA.">
 <meta name="theme-color" content="#04322A">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOVA">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Quel est mon matelas idéal ? Réponse en 1 minute">
-<meta property="og:description" content="Quelques questions, un résumé clair, et un conseiller NOVA si vous le souhaitez. Gratuit.">
+<meta property="og:description" content="Quelques questions, un résumé clair en 1 minute. Gratuit, sans coordonnées demandées.">
 <meta property="og:url" content="https://diagnostic.nova-ameublement.fr/">
 <meta property="og:image" content="https://diagnostic.nova-ameublement.fr/apercu-express.png">
 <meta property="og:image:width" content="1200">
@@ -87,7 +87,7 @@ const META_PIXEL_ID = "REMPLACER_PAR_ID_PIXEL_META";              // Meta : Gest
 const GOOGLE_ADS_ID = "REMPLACER_PAR_ID_GOOGLE_ADS";              // Google Ads : Objectifs → Conversions → balise Google, de la forme « AW-123456789 »
 const GOOGLE_ADS_LABEL_RDV = "REMPLACER_PAR_LIBELLE_CONVERSION";  // libellé de l'action de conversion « Demande de rendez-vous » (ce qui suit le « / » dans send_to)
 const GOOGLE_ADS_LABEL_DIAG = "";                                  // facultatif : libellé d'une conversion secondaire « Diagnostic terminé »
-const PRIVACY_URL = "";                                            // lien vers votre politique de confidentialité, dès qu'elle est en ligne (affiché dans le bandeau)
+const PRIVACY_URL = "https://nova-ameublement.fr/confidentialite/";                                            // lien vers votre politique de confidentialité, dès qu'elle est en ligne (affiché dans le bandeau)
 const CONSENT_KEY = "nova_express_consent";
 const CONSENT_DAYS = 180;                                          // le choix est conservé environ 6 mois, puis la question est reposée
 </script>
@@ -441,11 +441,11 @@ main:focus,[data-focus]:focus{outline:none}
             <button type="button" class="chip" role="radio" aria-checked="false" data-action="start-pick" data-v="couple"><span class="ind" aria-hidden="true"></span><span class="txt">Pour nous deux</span></button>
           </div>
         </div>
-        <p class="fine">Aucune marque imposée. Vos réponses restent sur votre appareil, sauf si vous demandez un rendez-vous. Ce diagnostic ne constitue pas un avis médical.</p>
+        <p class="fine">Aucune marque imposée. Vos réponses restent sur votre appareil, sauf si vous demandez à être rappelé(e). Ce questionnaire ne constitue pas un avis médical.</p>
         <noscript><p class="fine">Le questionnaire a besoin de JavaScript pour fonctionner. Vous pouvez l’activer dans votre navigateur, ou contacter NOVA directement sur <a href="https://nova-ameublement.fr/">nova-ameublement.fr</a>.</p></noscript>
         <footer class="foot">
-          <span><a href="https://nova-ameublement.fr/">NOVA</a>, conseil en ameublement et literie dans les départements 49, 37 et 86.</span>
-          <span>Envie de plus de détails&nbsp;? <a href="complet.html">Faire le diagnostic complet</a>, en 3 minutes.</span>
+          <span><a href="https://nova-ameublement.fr/">NOVA</a>, conseil indépendant en literie et mobilier, à Chinon, Saumur et Tours.</span>
+          <span>Envie de plus de détails&nbsp;? <a href="complet.html">Faire le questionnaire complet</a>, en 3 minutes.</span>
           <span><button type="button" class="btn-link cookie-link" data-action="cookies">Gérer les cookies</button></span>
         </footer>
       </section>
@@ -455,7 +455,7 @@ main:focus,[data-focus]:focus{outline:none}
 
 <!-- Bandeau cookies : affiché seulement si un identifiant Meta ou Google est configuré -->
 <div class="consent-bar" id="consent-bar" role="region" aria-label="Cookies publicitaires" hidden>
-  <p>Avec votre accord, NOVA mesure l’efficacité de ses publicités Meta et Google grâce à des cookies. Vos réponses au diagnostic et vos coordonnées ne leur sont jamais transmises.<span data-privacy></span></p>
+  <p>Avec votre accord, NOVA mesure l’efficacité de ses publicités Meta et Google grâce à des cookies. Vos réponses au questionnaire et vos coordonnées ne leur sont jamais transmises.<span data-privacy></span></p>
   <div class="consent-actions">
     <button type="button" class="btn" data-consent-choice="no">Refuser</button>
     <button type="button" class="btn" data-consent-choice="yes">Accepter</button>
@@ -527,7 +527,7 @@ const QUESTIONS = [
 ];
 
 /* Choix du formulaire de rendez-vous */
-const LIEUX  = [ { v: "domicile", t: "Chez moi" }, { v: "magasin", t: "En magasin" }, { v: "nsp", t: "Je ne sais pas encore" } ];
+const LIEUX  = [ { v: "domicile", t: "Un diagnostic chez moi" }, { v: "magasin", t: "Un accompagnement en magasin" }, { v: "nsp", t: "Je ne sais pas encore" } ];
 const RAPPEL = [ { v: "journee", t: "En journée" }, { v: "soiree", t: "En soirée" }, { v: "samedi", t: "Le samedi" } ];
 
 
@@ -542,7 +542,7 @@ function buildSummary(a) {
   var acc = { enveloppante: "un accueil plutôt enveloppant", intermediaire: "un accueil intermédiaire", ferme: "un accueil plutôt ferme" }[a.accueil];
   var headline = "Vous dormez " + (POSITION_PHRASE[a.position] || "dans des positions variées") + (acc ? " et préférez " + acc : "") + ".";
   if (a.chaleur === "souvent") headline += " La fraîcheur compte beaucoup pour vous.";
-  var note = couple ? "Les besoins de votre partenaire se précisent avec le conseiller, puis à l'essai à deux." : "";
+  var note = couple ? "Les besoins de votre partenaire se précisent lors du diagnostic à domicile, puis à l'essai à deux." : "";
 
   var ACC = { enveloppante: "Plutôt enveloppant", intermediaire: "Intermédiaire", ferme: "Plutôt ferme" };
   rows.push({ label: "Accueil", value: ACC[a.accueil] || "À découvrir à l'essai",
@@ -575,7 +575,7 @@ function buildSummary(a) {
 
   if (a.age === "8_10" || a.age === "10_plus") {
     rows.push({ label: "Votre matelas actuel", value: a.age === "10_plus" ? "Plus de 10 ans" : "8 à 10 ans",
-      sub: "Son état mérite d'être regardé avec un conseiller." });
+      sub: "Son état mérite d'être examiné lors d'un diagnostic à domicile." });
   }
 
   return { headline: headline, note: note, rows: rows };
@@ -729,11 +729,11 @@ function resultHtml() {
     '<dl class="summary">' + S.rows.map(function (r) {
       return '<div class="srow"><dt>' + esc(r.label) + '</dt><dd>' + esc(r.value) + (r.sub ? '<span class="sub">' + esc(r.sub) + '</span>' : "") + '</dd></div>';
     }).join("") + '</dl>' +
-    '<p class="fine">Le choix final se confirme à l’essai, avec un conseiller. Ce résumé ne désigne aucun produit et ne constitue pas un avis médical.</p>' +
+    '<p class="fine">Le choix final se confirme à l’essai. Ce résumé ne désigne aucun produit et ne constitue pas un avis médical.</p>' +
     '<section class="cta" aria-labelledby="cta-title">' +
-    '<h2 id="cta-title">Passons à l’essai, avec un conseiller NOVA</h2>' +
-    '<p>Un conseiller vous rappelle pour faire le point sur votre profil et fixer un rendez-vous, chez vous ou en magasin.</p>' +
-    '<button type="button" class="btn" data-action="rdv">Prendre rendez-vous</button>' +
+    '<h2 id="cta-title">Passons à votre literie réelle</h2>' +
+    '<p>Pour passer de ce profil à un choix concret : le diagnostic literie à domicile, 69 €, déplacement compris dans un rayon de 40 km autour de Chinon, Tours et son agglomération inclus. Premier appel gratuit.</p>' +
+    '<button type="button" class="btn" data-action="rdv">Réserver mon appel gratuit</button>' +
     '<p class="fine">L’appel est gratuit et sans engagement.</p></section>' +
     '<div class="row-btns"><button type="button" class="btn-link" data-action="edit">Modifier mes réponses</button>' +
     '<button type="button" class="btn-link" data-action="restart">Recommencer</button>' +
@@ -762,21 +762,21 @@ function field(k, label, type, attrs, full) {
 function rdvHtml() {
   return '<section class="form fade">' +
     '<button type="button" class="back" data-action="back">' + ICON_BACK + 'Mon résumé</button>' +
-    '<h1 tabindex="-1" data-focus>Votre rendez-vous</h1>' +
-    '<p class="intro">Laissez vos coordonnées : un conseiller NOVA vous rappelle pour fixer le rendez-vous avec vous. Votre résumé lui est transmis, inutile de tout réexpliquer.</p>' +
-    pillGroup("lieu", "Où préférez-vous le rendez-vous" + NBSP + "?", false, LIEUX) +
+    '<h1 tabindex="-1" data-focus>Votre appel gratuit</h1>' +
+    '<p class="intro">Laissez vos coordonnées : NOVA vous rappelle pour le premier appel, gratuit et sans engagement. Votre résumé est transmis avec votre demande, inutile de tout réexpliquer.</p>' +
+    pillGroup("lieu", "Qu’est-ce qui vous intéresse" + NBSP + "?", false, LIEUX) +
     pillGroup("rappel", "Quand préférez-vous être rappelé(e)" + NBSP + "?", true, RAPPEL) +
     '<div class="fields">' +
       field("prenom", "Prénom", "text", 'autocomplete="given-name" maxlength="40"', true) +
       field("tel", "Téléphone", "tel", 'autocomplete="tel" inputmode="tel" maxlength="20"') +
       field("cp", "Code postal", "text", 'autocomplete="postal-code" inputmode="numeric" maxlength="5"') +
     '</div>' +
-    '<p class="zone-note" data-zone' + (zoneNoteVisible(RDV.cp) ? "" : " hidden") + '>Ce code postal est en dehors de nos départements habituels (49, 37 et 86). Envoyez quand même votre demande : nous verrons ce qui est possible.</p>' +
+    '<p class="zone-note" data-zone' + (zoneNoteVisible(RDV.cp) ? "" : " hidden") + '>Ce code postal semble éloigné de la zone habituelle de NOVA (Chinon, Saumur, Tours). Envoyez quand même votre demande : les modalités seront convenues lors du premier appel.</p>' +
     '<div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" data-hp tabindex="-1" autocomplete="off"></label></div>' +
     '<label class="consent"><input type="checkbox" data-consent' + (RDV.consent ? " checked" : "") + '><span>J’accepte que NOVA me recontacte au sujet de mon projet literie. Mes coordonnées et mon résumé ne servent qu’à cela.</span></label>' +
     '<button type="button" class="btn btn-mint submit" data-action="send">Envoyer ma demande</button>' +
     '<p class="status-msg" data-status aria-live="polite"></p>' +
-    '<p class="fine">L’appel est gratuit et sans engagement. Le conseiller vous présente le déroulé du rendez-vous avant toute confirmation.</p>' +
+    '<p class="fine">L’appel est gratuit et sans engagement. NOVA vous présente la prestation et son prix avant tout engagement.</p>' +
     '</section>';
 }
 
@@ -835,7 +835,7 @@ function onSend() {
 function buildPayload() {
   var S = buildSummary(A);
   var p = {
-    _subject: "Demande de rendez-vous — Diagnostic express literie",
+    _subject: "Demande d’appel — Questionnaire express literie",
     source: LEAD_SOURCE,
     prenom: RDV.prenom.trim(),
     telephone: RDV.tel.trim(),
@@ -859,8 +859,8 @@ function buildPayload() {
 function doneHtml() {
   return '<section class="done fade">' +
     '<h1 tabindex="-1" data-focus>Merci ' + esc(RDV.prenom.trim()) + ', votre demande est envoyée.</h1>' +
-    '<p>Un conseiller NOVA vous rappelle au ' + esc(RDV.tel.trim()) + ' pour convenir du rendez-vous.</p>' +
-    '<p>Votre résumé lui a été transmis.</p>' +
+    '<p>NOVA vous rappelle au ' + esc(RDV.tel.trim()) + ' pour le premier appel.</p>' +
+    '<p>Votre résumé a été transmis.</p>' +
     '<button type="button" class="btn btn-ghost" data-action="see-result">Revoir mon résumé</button>' +
     '<p class="fine"><a href="' + esc(NOVA_SITE_URL) + '">Découvrir NOVA</a></p>' +
     '</section>';
